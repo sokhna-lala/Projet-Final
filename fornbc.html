@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulaire Stylé</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4 rounded-4" style="max-width: 500px; width: 100%;">
+      <h2 class="text-center mb-4 text-primary">Formulaire</h2>
+      
+      <form id="userForm">
+        <!-- Nom -->
+        <div class="mb-3">
+          <label for="nom" class="form-label">Nom</label>
+          <input type="text" class="form-control" id="nom" placeholder="Entrez votre nom" required>
+        </div>
+
+        <!-- Prénom -->
+        <div class="mb-3">
+          <label for="prenom" class="form-label">Prénom</label>
+          <input type="text" class="form-control" id="prenom" placeholder="Entrez votre prénom" required>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="mb-3">
+          <label for="telephone" class="form-label">Numéro Téléphone</label>
+          <input type="tel" class="form-control" id="telephone" placeholder="77 000 00 00" required>
+        </div>
+
+        <!-- Sexe -->
+        <div class="mb-3">
+          <label class="form-label">Sexe</label>
+          <select class="form-select" id="sexe" required>
+            <option value="" selected disabled>Choisissez...</option>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+          </select>
+        </div>
+
+        <!-- Bouton -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+            Envoyer
+          </button>
+        </div>
+      </form>
+
+      <!-- Message de confirmation -->
+      <div id="message" class="alert alert-success mt-4 text-center d-none"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Script JS -->
+  <script>
+    document.getElementById("userForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      
+      let nom = document.getElementById("nom").value;
+      let prenom = document.getElementById("prenom").value;
+      let sexe = document.getElementById("sexe").value;
+
+      let message = document.getElementById("message");
+      let civilite = (sexe === "Homme") ? "Merci Monsieur" : "Merci Madame";
+
+      message.textContent = `${civilite} ${prenom} ${nom}, vos informations ont été envoyées avec succès !`;
+      message.classList.remove("d-none");
+
+      // Réinitialiser le formulaire après envoi
+      document.getElementById("userForm").reset();
+
+      // Disparition automatique du message après 5 secondes
+      setTimeout(() => {
+        message.classList.add("d-none");
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
